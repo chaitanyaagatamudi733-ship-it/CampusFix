@@ -42,6 +42,12 @@ The platform provides students with a simple way to submit complaints, track the
 ### Admin Dashboard
 ![Admin Dashboard](screenshots/admin-dashboard.png)
 
+### Admin Complaint Management
+![Admin Complaints](screenshots/admin-complaints.png)
+
+### Student Feedback
+![Student Feedback](screenshots/student-feedback.png)
+
 ## Project Structure
 
 ```text
@@ -55,7 +61,9 @@ CampusFix/
 │   ├── student-dashboard.png
 │   ├── complaint-submission.png
 │   ├── view-complaints.png
-│   └── admin-dashboard.png
+│   ├── admin-dashboard.png
+│   ├── admin-complaints.png
+│   └── student-feedback.png
 │
 └── campusfix/
     ├── manage.py
