@@ -4,6 +4,8 @@ from . import views
 from django.contrib.auth import views as auth_views
 
 urlpatterns = [
+    path('', views.home, name='home'),
+
     path('register/', views.register, name='register'),
     path('login/', views.login_view, name='login'),
     path('dashboard/', views.dashboard, name='dashboard'),
@@ -19,17 +21,8 @@ urlpatterns = [
         name='manage_complaint'
     ),
 
-    path(
-        'admin-feedback/',
-        views.admin_feedback,
-        name='admin_feedback'
-    ),
-
-    path(
-        'admin-analytics/',
-        views.admin_analytics,
-        name='admin_analytics'
-    ),
+    path('admin-feedback/', views.admin_feedback, name='admin_feedback'),
+    path('admin-analytics/', views.admin_analytics, name='admin_analytics'),
 
     path('admin-logout/', views.admin_logout, name='admin_logout'),
     path('student-logout/', views.student_logout, name='student_logout'),

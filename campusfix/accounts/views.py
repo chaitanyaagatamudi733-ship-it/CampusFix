@@ -406,3 +406,5 @@ def admin_analytics(request):
         'average_rating': round(average_rating, 1),
         'total_feedback': ComplaintFeedback.objects.count(),
     })
+def home(request):
+    return render(request, 'accounts/home.html')
