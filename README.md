@@ -28,12 +28,19 @@ The platform provides students with a simple way to submit complaints, track the
 ## Screenshots
 
 ### Student Login Page
-
 ![Student Login Page](screenshots/scstulogin.png)
 
 ### Student Dashboard
-
 ![Student Dashboard](screenshots/student-dashboard.png)
+
+### Complaint Submission
+![Complaint Submission](screenshots/complaint-submission.png)
+
+### View Complaints
+![View Complaints](screenshots/view-complaints.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
 
 ## Project Structure
 
@@ -45,7 +52,10 @@ CampusFix/
 ├── requirements.txt
 ├── screenshots/
 │   ├── scstulogin.png
-│   └── student-dashboard.png
+│   ├── student-dashboard.png
+│   ├── complaint-submission.png
+│   ├── view-complaints.png
+│   └── admin-dashboard.png
 │
 └── campusfix/
     ├── manage.py
