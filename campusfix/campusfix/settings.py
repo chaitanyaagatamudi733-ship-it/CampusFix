@@ -44,6 +44,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+    'anymail',
+
     'accounts',
     'complaints',
     'dashboard',
@@ -142,22 +144,15 @@ STORAGES = {
 
 
 
-# Email Configuration
+# Email Configuration - Resend API
 
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_BACKEND = "anymail.backends.resend.EmailBackend"
 
-EMAIL_HOST = "smtp.gmail.com"
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
+ANYMAIL = {
+    "RESEND_API_KEY": os.getenv("RESEND_API_KEY"),
+}
 
-EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER")
-EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD")
-
-DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
-
-# Prevent SMTP from waiting too long
-EMAIL_TIMEOUT = 10
-
+DEFAULT_FROM_EMAIL = "onboarding@resend.dev"
 
 
 # Media Files
