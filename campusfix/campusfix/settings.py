@@ -146,10 +146,13 @@ STORAGES = {
 
 
 # Email Configuration - Brevo API
-EMAIL_BACKEND = "anymail.backends.brevo.EmailBackend"
-
-ANYMAIL = {
-    "BREVO_API_KEY": os.getenv("BREVO_API_KEY"),
+MAILERS = {
+    "default": {
+        "BACKEND": "anymail.backends.brevo.EmailBackend",
+        "OPTIONS": {
+            "api_key": os.getenv("BREVO_API_KEY"),
+        },
+    },
 }
 
 DEFAULT_FROM_EMAIL = "CampusFix <chaitanyaagatamudi733@gmail.com>"

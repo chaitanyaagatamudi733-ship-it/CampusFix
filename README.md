@@ -2,17 +2,22 @@
 
 CampusFix is a web-based Campus Complaint Management System developed using Python and Django.
 
-The platform provides students with a simple way to submit complaints, track their complaint status, and provide feedback. Administrators can manage complaints, monitor submissions, and maintain campus services efficiently.
+It provides students with a platform to submit campus-related complaints, track complaint status, and provide feedback. Administrators can manage complaints, update their status, monitor activities, and view dashboard analytics.
+
+**Live Website:** https://campusfix-ymg7.onrender.com
 
 ## Features
 
-- **Student Portal:** Students can access the complaint management system.
-- **Complaint Submission:** Students can submit campus-related complaints.
-- **Complaint Tracking:** Students can monitor the status of submitted complaints.
-- **Feedback System:** Students can provide feedback.
-- **Admin Dashboard:** Administrators can manage complaints and monitor activities.
-- **Complaint Management:** Admins can review and manage student complaints.
-- **Dashboard Analytics:** Provides an overview of complaint-related information.
+- **Student Registration and Login:** Secure student account creation and authentication.
+- **Complaint Submission:** Submit campus-related complaints with descriptions, categories, locations, and images.
+- **Complaint Tracking:** View submitted complaints and monitor their status.
+- **Admin Dashboard:** View complaint statistics and manage complaints.
+- **Complaint Management:** Update complaint status and provide administrative remarks.
+- **Email Notifications:** Send email notifications using the Brevo API.
+- **Feedback System:** Allow students to submit feedback.
+- **Dashboard Analytics:** Display complaint statistics and resolution information.
+- **Profile Management:** Update student profile information.
+- **Password Reset:** Support password-reset functionality.
 
 ## Technologies Used
 
@@ -22,13 +27,16 @@ The platform provides students with a simple way to submit complaints, track the
 | Django | Web application framework |
 | HTML | Webpage structure |
 | CSS | Webpage styling |
-| SQLite | Database management |
-| Git & GitHub | Version control and project hosting |
+| SQLite / PostgreSQL | Database management |
+| Pillow | Image handling |
+| Brevo API | Email notifications |
+| Git & GitHub | Version control |
+| Render | Application deployment |
 
-## Screenshots
+## Project Screenshots
 
-### Student Login Page
-![Student Login Page](screenshots/scstulogin.png)
+### Student Login
+![Student Login](screenshots/scstulogin.png)
 
 ### Student Dashboard
 ![Student Dashboard](screenshots/student-dashboard.png)
@@ -52,38 +60,20 @@ The platform provides students with a simple way to submit complaints, track the
 
 ```text
 CampusFix/
-│
-├── .gitignore
-├── README.md
-├── requirements.txt
 ├── screenshots/
-│   ├── scstulogin.png
-│   ├── student-dashboard.png
-│   ├── complaint-submission.png
-│   ├── view-complaints.png
-│   ├── admin-dashboard.png
-│   ├── admin-complaints.png
-│   └── student-feedback.png
-│
-└── campusfix/
-    ├── manage.py
-    │
-    ├── accounts/
-    │   └── Student account management
-    │
-    ├── complaints/
-    │   └── Complaint handling
-    │
-    ├── dashboard/
-    │   └── Dashboard and analytics
-    │
-    └── campusfix/
-        └── Django project configuration
+├── campusfix/
+│   ├── accounts/
+│   ├── complaints/
+│   ├── dashboard/
+│   ├── campusfix/
+│   └── manage.py
+├── create_admin.py
+├── build.sh
+├── requirements.txt
+└── README.md
 ```
 
 ## Installation and Setup
-
-Follow these steps to run CampusFix locally.
 
 ### 1. Clone the repository
 
@@ -91,7 +81,7 @@ Follow these steps to run CampusFix locally.
 git clone https://github.com/chaitanyaagatamudi733-ship-it/CampusFix.git
 ```
 
-### 2. Navigate to the project directory
+### 2. Navigate to the project folder
 
 ```bash
 cd CampusFix
@@ -105,7 +95,7 @@ python -m venv .venv
 
 ### 4. Activate the virtual environment
 
-**Windows:**
+Windows:
 
 ```bash
 .venv\Scripts\activate
@@ -123,36 +113,43 @@ pip install -r requirements.txt
 cd campusfix
 ```
 
-### 7. Apply database migrations
+### 7. Configure environment variables
+
+Configure the required environment variables, including Django's secret key, debug setting, allowed hosts, database configuration, and email API key.
+
+Never upload actual credentials or secret keys to GitHub.
+
+### 8. Apply migrations
 
 ```bash
 python manage.py migrate
 ```
 
-### 8. Start the development server
+### 9. Start the development server
 
 ```bash
 python manage.py runserver
 ```
 
-Open your browser and visit:
+Open:
 
-http://127.0.0.1:8000/login/
+http://127.0.0.1:8000/
+
+## Deployment
+
+CampusFix is deployed using Render.
+
+Live Website: https://campusfix-ymg7.onrender.com
 
 ## Future Enhancements
 
-- Email notifications for complaint status updates.
-- Improved dashboard analytics and reporting.
-- Additional features to enhance the student experience.
-- Deployment for wider accessibility.
+- Advanced complaint reporting.
+- Improved automated testing.
+- Additional analytics and reporting features.
+- Further improvements to user experience and security.
 
 ## Author
 
 **Chaitanya Agatamudi**
 
-- GitHub: [chaitanyaagatamudi733-ship-it](https://github.com/chaitanyaagatamudi733-ship-it)
-- LinkedIn: [Chaitanya Agatamudi](https://www.linkedin.com/in/chaitanya-agatamudi-6b0793321/)
-
----
-
-If you find this project useful, consider giving the repository a star!
+- GitHub: https://github.com/chaitanyaagatamudi733-ship-it
