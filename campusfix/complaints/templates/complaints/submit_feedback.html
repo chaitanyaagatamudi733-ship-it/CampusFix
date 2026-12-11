@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFix - Feedback</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 550px;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e293b;
+        }
+
+        .details {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .details p {
+            margin: 8px 0;
+            color: #475569;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        .stars {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .stars input {
+            display: none;
+        }
+
+        .stars label {
+            font-size: 35px;
+            color: #cbd5e1;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .stars input:checked ~ label,
+        .stars label:hover,
+        .stars label:hover ~ label {
+            color: #f59e0b;
+        }
+
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 110px;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 13px;
+            margin-top: 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Share Your Feedback</h2>
+
+    <div class="details">
+        <p><strong>Complaint:</strong> {{ complaint.title }}</p>
+        <p><strong>Category:</strong> {{ complaint.category }}</p>
+        <p><strong>Location:</strong> {{ complaint.location }}</p>
+        <p><strong>Status:</strong> {{ complaint.status }}</p>
+        <p><strong>Admin Response:</strong>
+            {{ complaint.admin_remarks|default:"No remarks provided." }}
+        </p>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>How would you rate our service?</label>
+
+        <div class="stars">
+            <input type="radio" id="star5" name="rating" value="5" required>
+            <label for="star5">★</label>
+
+            <input type="radio" id="star4" name="rating" value="4">
+            <label for="star4">★</label>
+
+            <input type="radio" id="star3" name="rating" value="3">
+            <label for="star3">★</label>
+
+            <input type="radio" id="star2" name="rating" value="2">
+            <label for="star2">★</label>
+
+            <input type="radio" id="star1" name="rating" value="1">
+            <label for="star1">★</label>
+        </div>
+
+        <label for="comment">Your Comments (Optional)</label>
+
+        <textarea
+            id="comment"
+            name="comment"
+            placeholder="Tell us about your experience..."
+        ></textarea>
+
+        <button type="submit">Submit Feedback</button>
+    </form>
+
+    <a href="{% url 'complaint_status' %}" class="back">
+        Back to Complaint Status
+    </a>
+
+</div>
+
+</body>
+</html>

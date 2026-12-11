@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFix - Student Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            padding: 25px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .brand p {
+            margin: 5px 0 0;
+            color: #dbeafe;
+        }
+
+        .logout {
+            background: #dc2626;
+            color: white;
+            padding: 11px 22px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .logout:hover {
+            background: #b91c1c;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        .welcome {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid #2563eb;
+        }
+
+        .welcome h2 {
+            margin-top: 0;
+            color: #1e3a8a;
+            font-size: 26px;
+        }
+
+        .welcome p {
+            color: #64748b;
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+            color: #1e3a8a;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.10);
+        }
+
+        .card-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #64748b;
+            min-height: 42px;
+            line-height: 1.5;
+        }
+
+        .card a {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 11px 22px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .card a:hover {
+            background: #1d4ed8;
+        }
+
+        .profile {
+            background: white;
+            padding: 28px;
+            margin-top: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .profile h3 {
+            color: #1e3a8a;
+            margin-top: 0;
+        }
+
+        .profile p {
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 7px;
+        }
+
+        .edit-btn {
+            display: inline-block;
+            background: #16a34a;
+            color: white;
+            padding: 11px 22px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .edit-btn:hover {
+            background: #15803d;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 22px;
+            color: #64748b;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 20px;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            .welcome, .profile {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <div class="brand">
+            <h1>CampusFix</h1>
+            <p>Student Complaint Management System</p>
+        </div>
+
+        <a href="{% url 'student_logout' %}" class="logout">
+            Logout
+        </a>
+    </div>
+
+    <div class="container">
+
+        <div class="welcome">
+            <h2>Welcome, {{ request.user.first_name }}! 👋</h2>
+            <p>
+                Manage your campus complaints easily.
+                Submit problems, track their progress
+                and share your feedback.
+            </p>
+        </div>
+
+        <h2 class="section-title">Student Dashboard</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="card-icon">📝</div>
+                <h3>Raise Complaint</h3>
+                <p>Report any campus-related problem quickly.</p>
+                <a href="/complaint/">Get Started</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📋</div>
+                <h3>My Complaints</h3>
+                <p>View all the complaints you have submitted.</p>
+                <a href="/my-complaints/">View Complaints</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>Complaint Status</h3>
+                <p>Track the progress of your complaints.</p>
+                <a href="/complaint-status/">Check Status</a>
+            </div>
+
+        </div>
+
+        <div class="profile">
+            <h3>👤 My Profile</h3>
+
+            <p>
+                <b>Student Name:</b>
+                {{ request.user.first_name }}
+            </p>
+
+            <p>
+                <b>Registration Number:</b>
+                {{ request.user.username }}
+            </p>
+
+            <p>
+                <b>Email:</b>
+                {{ request.user.email }}
+            </p>
+
+            <a href="{% url 'edit_profile' %}" class="edit-btn">
+                Edit Profile
+            </a>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <p>© 2026 CampusFix | Student Complaint Management System</p>
+    </div>
+
+</body>
+</html>

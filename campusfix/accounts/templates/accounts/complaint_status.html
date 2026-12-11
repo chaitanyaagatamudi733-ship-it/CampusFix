@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusFix - Complaint Status</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #eff6ff, #e0e7ff);
+            margin: 0;
+            padding: 30px 15px;
+            min-height: 100vh;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #1e3a8a;
+            font-size: 32px;
+            margin: 0;
+        }
+
+        .header p {
+            color: #64748b;
+            margin-top: 7px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .page-title {
+            text-align: center;
+            color: #1e3a8a;
+            margin-bottom: 25px;
+        }
+
+        .debug {
+            background: white;
+            padding: 18px 22px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.07);
+            border-left: 5px solid #2563eb;
+        }
+
+        .debug p {
+            color: #475569;
+            margin: 8px 0;
+        }
+
+        .debug b {
+            color: #1e293b;
+        }
+
+        .complaint {
+            background: white;
+            padding: 25px;
+            margin-top: 22px;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(30, 58, 138, 0.08);
+            border-left: 5px solid #2563eb;
+        }
+
+        .complaint h3 {
+            color: #1e3a8a;
+            font-size: 21px;
+            margin-top: 0;
+        }
+
+        .complaint p {
+            color: #475569;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .complaint b {
+            color: #1e293b;
+        }
+
+        .pending {
+            display: inline-block;
+            color: #92400e;
+            background: #fef3c7;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .progress {
+            display: inline-block;
+            color: #1e40af;
+            background: #dbeafe;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .resolved {
+            display: inline-block;
+            color: #166534;
+            background: #dcfce7;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .remarks {
+            background: #eff6ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 18px;
+            border: 1px solid #dbeafe;
+        }
+
+        .remarks b {
+            color: #1e40af;
+        }
+
+        .remarks p {
+            margin-bottom: 0;
+        }
+
+        .complaint-image {
+            max-width: 100%;
+            width: 300px;
+            max-height: 250px;
+            object-fit: contain;
+            display: block;
+            margin-top: 12px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+        }
+
+        .feedback-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 22px;
+            background: #16a34a;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .feedback-btn:hover {
+            background: #15803d;
+        }
+
+        .feedback-done {
+            margin-top: 20px;
+            padding: 15px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .feedback-done p {
+            color: #166534;
+            margin-bottom: 0;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 15px;
+            color: #64748b;
+            box-shadow: 0 5px 18px rgba(30, 58, 138, 0.08);
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 12px 22px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            background: #1e40af;
+        }
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            margin-top: 35px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .complaint {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>CampusFix</h1>
+        <p>Student Complaint Management System</p>
+    </div>
+
+    <div class="container">
+
+        <h2 class="page-title">📊 Complaint Status Tracking</h2>
+
+        <div class="debug">
+            <p>
+                <b>Logged-in Username:</b>
+                {{ username }}
+            </p>
+
+            <p>
+                <b>Total Complaints:</b>
+                {{ total }}
+            </p>
+        </div>
+
+        {% for complaint in complaints %}
+
+        <div class="complaint">
+
+            <h3>{{ complaint.title }}</h3>
+
+            <p>
+                <b>Category:</b>
+                {{ complaint.category }}
+            </p>
+
+            <p>
+                <b>Description:</b>
+                {{ complaint.description }}
+            </p>
+
+            <p>
+                <b>Location:</b>
+                {{ complaint.location }}
+            </p>
+
+            {% if complaint.image %}
+                <p><b>Uploaded Photo:</b></p>
+
+                <img src="{{ complaint.image.url }}"
+                     alt="Complaint Image"
+                     class="complaint-image">
+            {% else %}
+                <p><b>Uploaded Photo:</b> No image attached</p>
+            {% endif %}
+
+            <p>
+                <b>Submitted On:</b>
+                {{ complaint.created_at|date:"d-m-Y H:i" }}
+            </p>
+
+            <p>
+                <b>Current Status:</b>
+
+                {% if complaint.status == "Pending" %}
+                    <span class="pending">Pending</span>
+
+                {% elif complaint.status == "In Progress" %}
+                    <span class="progress">In Progress</span>
+
+                {% elif complaint.status == "Resolved" %}
+                    <span class="resolved">Resolved</span>
+                {% endif %}
+            </p>
+
+            <div class="remarks">
+
+                <b>Admin Response:</b>
+
+                {% if complaint.admin_remarks %}
+                    <p>{{ complaint.admin_remarks }}</p>
+                {% else %}
+                    <p>No response from admin yet.</p>
+                {% endif %}
+
+            </div>
+
+            {% if complaint.status == "Resolved" %}
+
+                {% if complaint.feedback %}
+
+                    <div class="feedback-done">
+                        ✓ Feedback Submitted. Thank you!
+
+                        <p>
+                            Your Rating:
+                            {{ complaint.feedback.rating }}/5
+                        </p>
+                    </div>
+
+                {% else %}
+
+                    <a href="{% url 'submit_feedback' complaint.id %}"
+                       class="feedback-btn">
+                        ★ Give Feedback
+                    </a>
+
+                {% endif %}
+
+            {% endif %}
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty">
+            <h3>No Complaints Available!</h3>
+            <p>You have not submitted any complaints yet.</p>
+        </div>
+
+        {% endfor %}
+
+        <a href="/dashboard/" class="back">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+    <div class="footer">
+        © 2026 CampusFix
+    </div>
+
+</body>
+</html>
