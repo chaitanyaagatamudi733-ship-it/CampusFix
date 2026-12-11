@@ -1,7 +1,6 @@
 
 from django.contrib import admin, messages
 from django.utils.html import format_html
-from django.core.mail import send_mail
 from .models import Complaint, ComplaintFeedback
 from accounts.models import StudentProfile
 
@@ -65,80 +64,13 @@ class ComplaintAdmin(admin.ModelAdmin):
             return '-'
 
     def save_model(self, request, obj, form, change):
-
-        old_status = None
-        old_remarks = None
-
-        if change and obj.pk:
-            old_complaint = Complaint.objects.get(pk=obj.pk)
-            old_status = old_complaint.status
-            old_remarks = old_complaint.admin_remarks
-
         super().save_model(request, obj, form, change)
 
-        if change and (
-            old_status != obj.status
-            or old_remarks != obj.admin_remarks
-        ):
-
-            student_email = obj.student.email
-
-            if not student_email:
-                self.message_user(
-                    request,
-                    "Complaint saved, but the student has no email address.",
-                    level=messages.WARNING
-                )
-                return
-
-            subject = "CampusFix - Complaint Status Updated"
-
-            message = f"""
-Hello {obj.student.first_name},
-
-Your complaint has been updated.
-
-Complaint Title: {obj.title}
-
-Current Status: {obj.status}
-
-Admin Response:
-{obj.admin_remarks or "No remarks provided."}
-
-Thank you for using CampusFix.
-
-Regards,
-CampusFix Team
-"""
-
-            try:
-                sent = send_mail(
-                    subject,
-                    message,
-                    None,
-                    [student_email],
-                    fail_silently=False
-                )
-
-                if sent:
-                    self.message_user(
-                        request,
-                        f"Complaint saved and notification email sent to {student_email}.",
-                        level=messages.SUCCESS
-                    )
-                else:
-                    self.message_user(
-                        request,
-                        "Complaint saved, but the email was not sent.",
-                        level=messages.ERROR
-                    )
-
-            except Exception as e:
-                self.message_user(
-                    request,
-                    f"Complaint saved, but email failed: {e}",
-                    level=messages.ERROR
-                )
+        self.message_user(
+            request,
+            "Complaint updated successfully.",
+            level=messages.SUCCESS
+        )
 
 
 @admin.register(ComplaintFeedback)
