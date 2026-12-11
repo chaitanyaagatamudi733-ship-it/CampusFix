@@ -144,15 +144,15 @@ STORAGES = {
 
 
 
-# Email Configuration - Resend API
 
-EMAIL_BACKEND = "anymail.backends.resend.EmailBackend"
+# Email Configuration - Brevo API
+EMAIL_BACKEND = "anymail.backends.brevo.EmailBackend"
 
 ANYMAIL = {
-    "RESEND_API_KEY": os.getenv("RESEND_API_KEY"),
+    "BREVO_API_KEY": os.getenv("BREVO_API_KEY"),
 }
 
-DEFAULT_FROM_EMAIL = "onboarding@resend.dev"
+DEFAULT_FROM_EMAIL = "CampusFix <chaitanyaagatamudi733@gmail.com>"
 
 
 # Media Files
